@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My C Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Prism.js CSS لتلوين الكود -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/themes/prism-tomorrow.min.css" />
+</head>
+
+<body>
+
+    <h1>My C Interactive Projects</h1>
+
+    <!-- قائمة المشاريع -->
+    <nav>
+        <button onclick="showProject('students')">Student System</button>
+        <button onclick="showProject('juice')">Juice Shop</button>
+        <button onclick="showProject('currency')">Currency Converter</button>
+        <button onclick="showProject('calculator')">Simple Calculator</button>
+        <button onclick="showProject('bmi')">BMI Calculator</button>
+    </nav>
+
+    <div id="projects-container">
+
+        <!-- المشروع 1: نظام الطلاب -->
+        <div class="project" id="students">
+            <h2>Student System</h2>
+            <input type="text" id="stu_name" placeholder="Enter your name">
+            <input type="number" step="0.01" id="stu_gpa" placeholder="Enter your GPA">
+            <input type="text" id="stu_color" placeholder="Favorite color?">
+            <input type="number" id="stu_age" placeholder="How old are you?">
+            <button onclick="runStudent()">Submit</button>
+            <div class="output" id="stu_output"></div>
+
+            <h3>C Code</h3>
+            <pre><code class="language-c">
+#include &lt;cs50.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    string name = get_string("Enter your name: ");
+    double gpa = get_double("Enter your GPA: ");
+    string color = get_string("Favorite color? ");
+    int age = get_int("How old are you? ");
+
+    printf("Name: %s\n", name);
+    printf("GPA: %f\n", gpa);
+
+    if(gpa &gt; 2)
+        printf("You can choose your studies\n");
+    else
+        printf("Call advisor soon\n");
+
+    printf("Favorite color: %s\n", color);
+    printf("Age: %d\n", age);
+
+    if(age &gt;= 18)
+        printf("Adult\n");
+    else
+        printf("Under 18\n");
+}
+        </code></pre>
+        </div>
+
+        <!-- المشروع 2: متجر العصائر -->
+        <div class="project" id="juice">
+            <h2>Juice Shop</h2>
+            <input type="text" id="juice_name" placeholder="Enter your name">
+            <input type="number" id="juice_quantity" placeholder="How many juices?">
+            <input type="number" step="0.01" id="juice_price" placeholder="Price per juice">
+            <button onclick="runJuice()">Submit</button>
+            <div class="output" id="juice_output"></div>
+
+            <h3>C Code</h3>
+            <pre><code class="language-c">
+#include &lt;cs50.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    string name = get_string("Enter your name: ");
+    int quantity = get_int("How many juices? ");
+    double price = get_double("Price per juice: ");
+    double total = quantity * price;
+
+    if(quantity &gt; 5)
+        total *= 0.9;
+
+    printf("Order for %s\n", name);
+    printf("Quantity: %d\n", quantity);
+    printf("Price: %.2f\n", price);
+    printf("Total: %.2f\n", total);
+}
+        </code></pre>
+        </div>
+
+        <!-- المشروع 3: محول العملات -->
+        <div class="project" id="currency">
+            <h2>Currency Converter</h2>
+            <input type="number" step="0.01" id="cur_amount" placeholder="Amount">
+            <input type="text" id="cur_from" placeholder="From currency (USD, EUR, EGP)">
+            <input type="text" id="cur_to" placeholder="To currency (USD, EUR, EGP)">
+            <button onclick="runCurrency()">Convert</button>
+            <div class="output" id="cur_output"></div>
+
+            <h3>C Code</h3>
+            <pre><code class="language-c">
+#include &lt;cs50.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void)
+{
+    double amount = get_double("Amount: ");
+    string from = get_string("From currency: ");
+    string to = get_string("To currency: ");
+    double rate = 1.0;
+
+    if(strcmp(from, "USD") == 0 &amp;&amp; strcmp(to, "EGP") == 0)
+        rate = 30.0;
+    else if(strcmp(from, "EGP") == 0 &amp;&amp; strcmp(to, "USD") == 0)
+        rate = 0.033;
+
+    printf("Converted amount: %.2f\n", amount * rate);
+}
+        </code></pre>
+        </div>
+
+        <!-- المشروع 4: آلة حاسبة بسيطة -->
+        <div class="project" id="calculator">
+            <h2>Simple Calculator</h2>
+            <input type="number" step="0.01" id="calc_num1" placeholder="First number">
+            <input type="number" step="0.01" id="calc_num2" placeholder="Second number">
+            <input type="text" id="calc_op" placeholder="Operator (+, -, *, /)">
+            <button onclick="runCalculator()">Calculate</button>
+            <div class="output" id="calc_output"></div>
+
+            <h3>C Code</h3>
+            <pre><code class="language-c">
+#include &lt;cs50.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    double a = get_double("First number: ");
+    double b = get_double("Second number: ");
+    string op = get_string("Operator (+, -, *, /): ");
+    double res = 0;
+
+    if(op[0] == '+') res = a + b;
+    else if(op[0] == '-') res = a - b;
+    else if(op[0] == '*') res = a * b;
+    else if(op[0] == '/') res = a / b;
+
+    printf("Result: %.2f\n", res);
+}
+        </code></pre>
+        </div>
+
+        <!-- المشروع 5: BMI Calculator -->
+        <div class="project" id="bmi">
+            <h2>BMI Calculator</h2>
+            <input type="number" step="0.01" id="bmi_weight" placeholder="Weight (kg)">
+            <input type="number" step="0.01" id="bmi_height" placeholder="Height (m)">
+            <button onclick="runBMI()">Calculate BMI</button>
+            <div class="output" id="bmi_output"></div>
+
+            <h3>C Code</h3>
+            <pre><code class="language-c">
+#include &lt;cs50.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    double weight = get_double("Weight (kg): ");
+    double height = get_double("Height (m): ");
+    double bmi = weight / (height * height);
+
+    printf("Your BMI: %.2f\n", bmi);
+
+    if(bmi &lt; 18.5) printf("Underweight\n");
+    else if(bmi &lt; 25) printf("Normal\n");
+    else printf("Overweight\n");
+}
+        </code></pre>
+        </div>
+
+    </div>
+
+    <!-- Prism.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-c.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
